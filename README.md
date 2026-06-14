@@ -64,6 +64,17 @@ This makes the project closer to a real RAG-style workflow, where documents are 
 
 The app now shows ChromaDB vector search results along with distance scores. In ChromaDB results, a lower distance score means the paper is more relevant to the query.
 
+## Version 3A: API-Free RAG Answer Generation
+
+In Version 3A, I added a RAG-style answer generation section without using a paid API.
+
+The app uses the top papers retrieved from ChromaDB and creates a structured answer from the retrieved abstracts. The answer includes the main papers used, distance scores, authors, and PDF links.
+
+This version follows the basic RAG idea:
+
+```text
+Search papers → create embeddings → retrieve relevant papers → generate an answer from retrieved context
+
 ## Tech Stack
 
 - Python
