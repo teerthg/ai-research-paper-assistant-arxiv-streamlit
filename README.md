@@ -28,6 +28,9 @@ I started with a simple search version first, and then added semantic search. La
 - Simple Streamlit interface
 - Store paper embeddings in ChromaDB
 - Retrieve semantically similar papers using vector database search
+- Generate a RAG-style answer from retrieved abstracts.
+- Show sources used in the generated answer.
+- API-free answer generation without paid LLM usage.
 
 ## Version 1: Keyword Search
 
@@ -97,8 +100,9 @@ agentic-ai-research-assistant/
 ├── src/
 │   ├── arxiv_search.py
 │   ├── semantic_search.py
-│   └── vector_store.py
-│
+│   ├── vector_store.py
+│   └── rag_answer.py
+|
 ├── app.py
 ├── requirements.txt
 ├── README.md
@@ -180,8 +184,7 @@ The user can download both keyword search results and semantic search results as
 - ChromaDB is currently used as a local vector database and is not yet deployed as a cloud-based persistent service.
 
 ## Future Work
-
-- Add RAG-based question answering
+- Add LLM-powered RAG answer generation when API access is available
 - Add automatic paper summarization
 - Use Semantic Scholar API for citation information
 - Add filters for year, author, and paper category
@@ -189,6 +192,8 @@ The user can download both keyword search results and semantic search results as
 
 ## Status
 
-Version 2B completed.
+## Status
 
-The app can search arXiv papers, display results, save them as CSV, perform semantic search using sentence-transformer embeddings, and retrieve relevant papers using ChromaDB vector search.
+Version 3A completed.
+
+The app can search arXiv papers, display results, save them as CSV, perform semantic search using sentence-transformer embeddings, retrieve relevant papers using ChromaDB vector search, and generate an API-free RAG-style answer from the retrieved abstracts.
