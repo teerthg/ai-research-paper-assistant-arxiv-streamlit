@@ -14,6 +14,8 @@ from src.vector_store import (
     search_chroma
 )
 
+from src.rag_answer import generate_rag_answer
+
 st.set_page_config(
     page_title="Research Paper Assistant",
     layout="wide"
@@ -162,4 +164,12 @@ if st.button("Search Papers"):
             st.write(document)
             st.markdown(f"[PDF Link]({metadata['pdf_url']})")
             st.write("---")
+
+        
+        st.subheader("RAG Answer Generation")
+        with st.spinner("Generating an answer to your question using retrieved papers as context..."):
+            rag_answer = generate_rag_answer(semantic_question, chroma_results)
+        st.success("RAG answer generated.")
+        st.write(rag_answer)
+
 
