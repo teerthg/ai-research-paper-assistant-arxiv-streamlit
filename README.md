@@ -6,13 +6,13 @@ This is a small project I built to make academic paper search easier using Pytho
 
 The main idea of this project is to make it easier to search academic papers from arXiv. The user can enter a research topic, and the app returns relevant papers with their title, authors, publication date, abstract, and PDF link.
 
-The project now includes keyword-based arXiv search, semantic search using sentence-transformer embeddings, and ChromaDB-based vector search.
+The project now includes keyword-based arXiv search, semantic search using sentence-transformer embeddings, ChromaDB-based vector search, and API-free RAG-style answer generation from retrieved abstracts.
 
 ## Why I built this
 
 As a statistics and data science student, I often need to search for research papers while preparing for projects, thesis ideas, or technical discussions. Searching manually can take time, and sometimes the results are not very focused.
 
-I started with a simple search version first, and then added semantic search. Later, I want to extend it with paper summarization, RAG-based question answering, and agentic workflows.
+I started with a simple search version first, then added semantic search, vector search with ChromaDB, and an API-free RAG-style answer generation section. Later, I want to extend it with full paper summarization, LLM-powered RAG, and agentic workflows.
 
 ## Features
 
