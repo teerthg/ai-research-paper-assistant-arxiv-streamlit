@@ -1,18 +1,20 @@
-# AI Research Paper Assistant: Semantic Search, Vector Search, and Literature Discovery
+# AI Research Paper Assistant: Semantic Search, Vector Search, Literature Discovery, and Research Chatbot
 
 ## Overview
 
 This is a small project I built to make academic paper search easier using Python, Streamlit, and the arXiv API.
 
-The main idea of this project is to make it easier to search academic papers from arXiv. The user can enter a research topic, and the app returns relevant papers with their title, authors, publication date, abstract, and PDF link.
+The main idea of this project is to help users search academic papers, rank them by meaning, retrieve relevant papers using a vector database, and ask follow-up questions about the retrieved papers.
 
-The project now includes keyword-based arXiv search, semantic search using sentence-transformer embeddings, ChromaDB-based vector search, and API-free RAG-style answer generation from retrieved abstracts.
+The project now includes keyword-based arXiv search, semantic search using sentence-transformer embeddings, ChromaDB-based vector search, API-free RAG-style answer generation, and a basic research chatbot.
 
 ## Why I built this
 
 As a statistics and data science student, I often need to search for research papers while preparing for projects, thesis ideas, or technical discussions. Searching manually can take time, and sometimes the results are not very focused.
 
-I started with a simple search version first, then added semantic search, vector search with ChromaDB, and an API-free RAG-style answer generation section. Later, I want to extend it with full paper summarization, LLM-powered RAG, and agentic workflows.
+I started with a simple arXiv search version first. Then I gradually added semantic search, ChromaDB vector search, API-free RAG answer generation, and a research chatbot.
+
+This project helped me understand how modern AI search systems are built step by step, especially the connection between embeddings, vector databases, retrieval, and question answering.
 
 ## Features
 
@@ -30,7 +32,9 @@ I started with a simple search version first, then added semantic search, vector
 - Retrieve semantically similar papers using vector database search
 - Generate a RAG-style answer from retrieved abstracts.
 - Show sources used in the generated answer.
-- API-free answer generation without paid LLM usage.
+- Ask follow-up questions using a basic research chatbot.
+- API-free chatbot and answer generation without paid LLM usage.
+- Simple Streamlit interface.
 
 ## Version 1: Keyword Search
 
@@ -102,6 +106,7 @@ agentic-ai-research-assistant/
 │   ├── semantic_search.py
 │   ├── vector_store.py
 │   └── rag_answer.py
+|   └── chatbot.py
 |
 ├── app.py
 ├── requirements.txt
@@ -173,17 +178,28 @@ For each paper, the app shows:
 - Similarity score for semantic search results
 - ChromaDB distance score for vector search results
 
+The app also generates:
+
+- A RAG-style answer based on retrieved abstracts
+- A chatbot response for follow-up questions
+- Source information used in the answer
+
 The user can download both keyword search results and semantic search results as CSV files.
 
 ## Current Limitations
 
 - The current version mainly focuses on transformer-based time series forecasting.
 - The app uses abstracts rather than full paper PDFs.
+- The chatbot answers only from the retrieved papers, not from the full internet.
+- The current chatbot is API-free, so it is simpler than an LLM-powered chatbot.
+- The answer generation is based on retrieved abstracts only.
 - Semantic search ranks papers by abstract similarity, but it does not yet generate full answers.
 - The app does not yet include citation analysis or paper summarization.
 - ChromaDB is currently used as a local vector database and is not yet deployed as a cloud-based persistent service.
 
 ## Future Work
+- Improve the chatbot with better follow-up handling.
+- Add chat history and memory inside the app.
 - Add LLM-powered RAG answer generation when API access is available
 - Add automatic paper summarization
 - Use Semantic Scholar API for citation information
@@ -194,6 +210,6 @@ The user can download both keyword search results and semantic search results as
 
 ## Status
 
-Version 3A completed.
+Version 4A completed.
 
-The app can search arXiv papers, display results, save them as CSV, perform semantic search using sentence-transformer embeddings, retrieve relevant papers using ChromaDB vector search, and generate an API-free RAG-style answer from the retrieved abstracts.
+The app can search arXiv papers, display results, save them as CSV, perform semantic search using sentence-transformer embeddings, retrieve relevant papers using ChromaDB vector search, generate an API-free RAG-style answer from retrieved abstracts, and answer follow-up questions using a basic API-free research chatbot.
