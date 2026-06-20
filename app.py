@@ -15,6 +15,7 @@ from src.vector_store import (
 )
 
 from src.rag_answer import generate_rag_answer
+from src.chatbot import generate_chatbot_response
 
 st.set_page_config(
     page_title="Research Paper Assistant",
@@ -150,6 +151,7 @@ if st.button("Search Papers"):
                 query_embedding,
                 top_k = top_k
             )
+            st.session_state["chroma_results"] = chroma_results
         st.success("ChromaDB vector search completed.")
 
         for i in range(len(chroma_results["ids"][0])):
@@ -172,4 +174,22 @@ if st.button("Search Papers"):
         st.success("RAG answer generated.")
         st.write(rag_answer)
 
+        st.subheader("Research Chatbot")
 
+chatbot_question = st.text_input(
+    "Ask a follow-up question about the retrieved papers:",
+    "Which paper is most relevant and why?"
+)
+
+if st.button("Ask Chatbot"):
+    if "chroma_results" not in st.session_state:
+        st.warning("Please search papers first before asking the chatbot.")
+    else:
+        with st.spinner("Generating chatbot response from retrieved papers..."):
+            chatbot_answer = generate_chatbot_response(
+                chatbot_question,
+                st.session_state["chroma_results"]
+            )
+
+        st.success("Chatbot response generated.")
+        st.write(chatbot_answer)
